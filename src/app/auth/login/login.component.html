@@ -1,0 +1,44 @@
+<div class="container">
+    <div class="wrapper">
+        <div class="title"><span>Login Form</span></div>
+        <form [formGroup]="loginForm" (ngSubmit)="submitLoginForm()" class="row g-3 needs-validation">
+          <div class="col-12">
+            <input type="text"
+                class="form-control"
+                [ngClass]="{'is-invalid': loginForm.controls['email'].invalid && loginForm.controls['email'].touched}"
+                placeholder="Enter email address"
+                formControlName="email"
+            />
+            <div
+                *ngIf="loginForm.controls['email'].invalid && loginForm.controls['email'].touched"
+                class="invalid-feedback d-block">
+                Email is required
+            </div>
+          </div>
+          <div class="col-12">
+            <input
+              type="password"
+              class="form-control"
+              [ngClass]="{'is-invalid':loginForm.controls['password'].invalid && loginForm.controls['password'].touched}"
+              placeholder="Enter Password"
+              formControlName="password"
+            />
+            <div
+              *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched"
+              class="invalid-feedback d-block">
+              Password is required!
+            </div>
+          </div>
+          <div class="col-12">
+            <a routerLink="../forgot-password">Forgot password?</a>
+          </div>
+          <div class="col-12 text-center">
+            <button  class="btn btn-outline-success " [disabled]="loginForm.invalid">Login</button>
+          </div>
+          <div class="signup-link">
+            Not a member?
+            <a routerLink="../register">Signup now</a>
+          </div>
+        </form>
+    </div>
+</div>

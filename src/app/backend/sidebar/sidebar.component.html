@@ -1,0 +1,49 @@
+<header class="header text-center">
+  <h1 class="blog-name divider pt-lg-4 mb-0"><a class="no-text-decoration" routerLink="/admin/dashboard">ADMIN PANEL</a></h1>
+  <nav class="navbar navbar-expand-lg navbar-dark" >
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="navigation" class="collapse navbar-collapse flex-column">
+          <ul class="navbar-nav flex-column text-start w-100">
+              <li class="nav-item">
+                  <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                    <i class="fas fa-gauge-high me-2"></i>
+                    Dashboard
+                    <span class="sr-only">(current)</span>
+                  </a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" routerLink="/admin/blogs" routerLinkActive="active">
+                    <i class="fas fa-blog fa-fw me-2"></i>
+                    Blogs Management
+                  </a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link" routerLink="/admin/users" routerLinkActive="active">
+                    <i class="fas fa-user-gear fa-fw me-2"></i>
+                    Users Management
+                  </a>
+              </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/admin/settings" routerLinkActive="active">
+                  <i class="fas fa-gears fa-fw me-2"></i>
+                  Admin Settings
+                </a>
+            </li>
+            <br>
+              <div class="divider"></div>
+              <div class="my-2 my- md-3 ">
+                  <button class="btn btn-primary" (click)="logout()">
+                    <i class="fas fa-sign-out"></i>
+                    Logout
+                  </button>
+              </div>
+          </ul>
+      </div>
+
+  </nav>
+
+</header>

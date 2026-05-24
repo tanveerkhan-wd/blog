@@ -1,0 +1,14 @@
+<div class="row" *ngIf="control">
+  <div class="col-sm-12">
+      <div class="form-group mb-3">
+        <label for="Name">{{label}}</label>
+        <input
+          id="input"
+          [formControl]="control"
+          class="form-control"
+          [type]="type"
+          [placeholder]="placeholder"
+        >
+      </div>
+  </div>
+</div>

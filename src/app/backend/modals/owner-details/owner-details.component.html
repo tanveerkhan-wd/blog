@@ -1,0 +1,94 @@
+<div class="modal-header">
+  <h4 class="modal-title pull-left" id="my-modal-title">Update Owner Details</h4>
+  <div class="back-button">
+    <button class="back-btn close pull-right" role="button" (click)="onClose()"><i class="fas fa-angle-double-left"></i></button>
+  </div>
+</div>
+<div class="modal-body">
+  <div id="my-modal-description">
+    <div class="container d-flex justify-content-center">
+      <div class="card">
+          <div class="card-body">
+            <form [formGroup]="ownerDetailsForm" (ngSubmit)="submitOwnerDetailsForm()" class="needs-validation">
+              <div class="row">
+                <div class="col-12">
+                  <div class="form-group mb-3">
+                    <div class="file-upload">
+                      <input
+                        type="file"
+                        (change)="onFileChange($event)"
+                        accept="image/*"
+                        formControlName="image"
+                      >
+                      <div class="file-preview">
+                        <img [src]="profileImage" alt="Profile Image Preview">
+                      </div>
+                      <div class="image-error" *ngIf="ownerDetailsForm.controls['image'].errors">
+                        <span>Image size exceeds the maximum allowed size ({{ (maxImageSize/1024)/1024 }} MB).</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12">
+                    <div class="form-group mb-3">
+                      <label for="name">Name:</label>
+                      <input
+                        class="form-control"
+                        [ngModel]="ownerDetails.name"
+                        [ngClass]="{'is-invalid': ownerDetailsForm.controls['name'].invalid && ownerDetailsForm.controls['name'].touched}"
+                        type="text"
+                        placeholder="Enter Name"
+                        formControlName="name"
+                      >
+                    </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group mb-3">
+                    <label for="bio">Bio:</label>
+                    <textarea
+                      class="form-control"
+                      [ngModel]="ownerDetails.bio"
+                      [ngClass]="{'is-invalid': ownerDetailsForm.controls['bio'].invalid && ownerDetailsForm.controls['bio'].touched}"
+                      placeholder="Enter Bio"
+                      formControlName="bio">
+                    </textarea>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group mb-3">
+                    <label for="insta">Instagram Link:</label>
+                    <input
+                      class="form-control"
+                      [ngModel]="ownerDetails.instagram"
+                      [ngClass]="{'is-invalid': ownerDetailsForm.controls['instagram'].invalid && ownerDetailsForm.controls['instagram'].touched}"
+                      type="text"
+                      placeholder="Enter Instagram Link"
+                      formControlName="instagram"
+                    >
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group mb-3">
+                    <label for="linkdin">Linkdin Link:</label>
+                    <input
+                      class="form-control"
+                      [ngModel]="ownerDetails.linkdin"
+                      [ngClass]="{'is-invalid': ownerDetailsForm.controls['linkdin'].invalid && ownerDetailsForm.controls['linkdin'].touched}"
+                      type="text"
+                      placeholder="Enter Linkdin Link"
+                      formControlName="linkdin"
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="text-center mt-4">
+                <button class="btn btn-primary btn-block" [disabled]="ownerDetailsForm.invalid">Confirm</button>
+              </div>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+</div>

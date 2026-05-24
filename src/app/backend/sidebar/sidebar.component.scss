@@ -1,0 +1,12 @@
+.nav-item:hover , .nav-link.active{
+  background: azure;
+    border: 1px solid darkcyan;
+    border-radius: 12px;
+}
+.divider{
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(234, 240, 240, 0.582);
+}
+.navbar-nav{
+  line-height: 2em;
+}

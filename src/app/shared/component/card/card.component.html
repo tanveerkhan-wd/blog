@@ -1,0 +1,28 @@
+<div class="row mx-2">
+  <div class="col-md-3" *ngFor="let card of cards">
+      <div class="card" *ngIf="card.isModel">
+        <div class="card-body" (click)="openModal(card.modalName)">
+          <div class="card-image">
+            <i class="{{card.icon}}"></i>
+          </div>
+        </div>
+        <div class="card-footer">
+          <h4 class="card-title">{{card.title}}</h4>
+        </div>
+      </div>
+
+      <a [routerLink]="card.link" *ngIf="!card.isModel">
+        <div class="card">
+          <div class="card-body">
+            <div class="card-image">
+              <i class="{{card.icon}}"></i>
+            </div>
+          </div>
+          <div class="card-footer">
+            <h4 class="card-title">{{card.title}}</h4>
+          </div>
+        </div>
+      </a>
+
+  </div>
+</div>

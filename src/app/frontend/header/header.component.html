@@ -1,0 +1,49 @@
+<header class="header text-center">
+    <h1 class="blog-name pt-lg-4 mb-0"><a class="no-text-decoration" routerLink="/">{{ownrObj.name ?? "NA"}}</a></h1>
+
+    <nav class="navbar navbar-expand-lg navbar-dark" >
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="navigation" class="collapse navbar-collapse flex-column">
+            <div class="profile-section pt-3 pt-lg-0">
+                <img class="profile-image mb-3 rounded-circle mx-auto" src="assets/images/profile.png" alt="image">
+
+                <div class="bio mb-3">{{ownrObj.bio ?? "-- NA --"}}<br><a routerLink="about">Find out more about me</a></div>
+                <ul class="social-list list-inline py-3 mx-auto">
+                    <li class="list-inline-item"><a href="#"><i class="fab fa-linkedin-in fa-fw"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fab fa-github-alt fa-fw"></i></a></li>
+                    <li class="list-inline-item"><a href="#"><i class="fab fa-codepen fa-fw"></i></a></li>
+                </ul><!--//social-list-->
+                <hr>
+            </div><!--//profile-section-->
+
+            <ul class="navbar-nav flex-column text-start">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="fas fa-home fa-fw me-2"></i>Blog Home <span class="sr-only">(current)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="blogs" routerLinkActive="active"><i class="fas fa-bookmark fa-fw me-2"></i>Blog Post</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="about" routerLinkActive="active"><i class="fas fa-user fa-fw me-2"></i>About Me</a>
+                </li>
+                <li class="nav-item" *ngIf="isAuthActive">
+                  <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active"><i class="fas fa-gauge-high fa-fw me-2"></i>Dashboard</a>
+              </li>
+            </ul>
+
+            <div class="my-2 my-md-3" *ngIf="isAuthActive">
+                <a class="btn btn-primary mx-2" (click)="logout()"><i class="fas fa-sign-out"></i> Logout</a>
+            </div>
+            <div class="my-2 my-md-3" *ngIf="!isAuthActive">
+              <a class="btn btn-primary mx-2" routerLink="auth/login">Login</a>
+              <a class="btn btn-primary mx-2" routerLink="auth/register">Register</a>
+          </div>
+            <br />
+            <br />
+        </div>
+    </nav>
+</header>
